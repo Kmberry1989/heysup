@@ -209,6 +209,85 @@
   #feedBtn { background:#ff6b6b; } #playBtn { background:#4ecdc4; }
   .petbtns button:active { transform:scale(.94); }
   #bamImg { width:100%; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+  #weedInfo { display:flex; justify-content:space-between; color:#4d3555; font-size:12px; font-weight:800; margin:2px 0 8px; }
+  #weedStatus { min-height:20px; text-align:center; color:#4d3555; font-size:12px; font-weight:700; margin:2px 0 8px; }
+  #weedBoard { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:3px; width:100%; aspect-ratio:1; }
+  #weedBoard button { min-width:0; padding:0; border:1px solid #b6a1c5; border-radius:5px; background:#d8c6e5;
+    color:#4d3555; font-size:clamp(11px,3.2vw,16px); font-weight:900; cursor:pointer; touch-action:manipulation; }
+  #weedBoard button.revealed { background:#fffaf0; border-color:#e5d9c9; cursor:default; }
+  #weedBoard button:disabled { opacity:1; }
+  #weedControls { display:flex; gap:8px; justify-content:center; margin-top:10px; }
+  #weedControls button { border:0; border-radius:999px; padding:8px 14px; font-size:12px; font-weight:800; cursor:pointer; }
+  #weedFlagBtn { background:#e4d2f2; color:#4d3555; }
+  #weedFlagBtn.active { background:#7b2d8b; color:#fff; }
+  #weedResetBtn { background:#ffd23f; color:#39244a; }
+  #eventList { display:flex; flex-direction:column; gap:10px; margin-top:4px; }
+  .eventCard { background:#fff; border:1px solid #eadcf2; border-radius:14px; padding:12px; color:#44304c; }
+  .eventCard h3 { margin:0 0 4px; font-size:14px; }
+  .eventCard p { margin:0 0 10px; font-size:11px; line-height:1.35; color:#675a6d; }
+  .eventCard button { width:100%; border:0; border-radius:999px; padding:8px; background:#7b2d8b; color:#fff; font-weight:800; cursor:pointer; }
+  .eventNote { margin:10px 2px; color:#675a6d; text-align:center; font-size:10px; }
+  #roomScene { --room-wall:#8c72b7; --room-floor:#6a4d7a; position:relative; height:240px; flex:none; overflow:hidden;
+    border:3px solid #fff; border-radius:14px; background:var(--room-wall); box-shadow:0 3px 10px rgba(0,0,0,.18); }
+  #roomScene[data-theme="sky"] { --room-wall:#76b6d1; --room-floor:#71577e; }
+  #roomScene[data-theme="purple"] { --room-wall:#9876b8; --room-floor:#684f76; }
+  #roomScene[data-theme="mint"] { --room-wall:#75ae9f; --room-floor:#566e65; }
+  #roomScene .roomWall { position:absolute; inset:0 0 31%; background:linear-gradient(145deg,rgba(255,255,255,.15),transparent 58%),var(--room-wall); }
+  #roomScene .roomFloor { position:absolute; inset:auto 0 0; height:32%; background:repeating-linear-gradient(0deg,transparent 0 28px,rgba(25,15,35,.22) 29px 31px),linear-gradient(var(--room-floor),#392f43); border-top:5px solid rgba(255,255,255,.25); }
+  #roomWindow { position:absolute; top:20px; left:20px; width:76px; height:80px; border:6px solid #f8e8ca; border-radius:5px; background:linear-gradient(#94d9ef 0 62%,#8bd37c 63%); box-shadow:0 2px 6px #392f43; }
+  #roomWindow::before,#roomWindow::after { content:""; position:absolute; background:#f8e8ca; }
+  #roomWindow::before { top:0; bottom:0; left:50%; width:4px; transform:translateX(-50%); }
+  #roomWindow::after { left:0; right:0; top:50%; height:4px; transform:translateY(-50%); }
+  #roomPoster { position:absolute; top:24px; right:22px; width:76px; height:88px; padding:8px 4px; box-sizing:border-box; transform:rotate(3deg);
+    border:4px solid #f7e2bb; background:linear-gradient(145deg,#ed6a63,#a84277 58%,#473a7c); color:#ffe96c; text-align:center;
+    font-size:9px; font-weight:1000; line-height:1.2; text-shadow:1px 1px #442344; box-shadow:0 2px 6px rgba(0,0,0,.35); }
+  #roomBed { position:absolute; left:12%; bottom:23%; width:66%; height:58px; border:5px solid #49384e; border-radius:8px 8px 4px 4px;
+    background:linear-gradient(#fff2d3 0 22%,#f26e8a 23% 100%); box-shadow:0 9px 0 #49384e; }
+  #roomBed::before { content:""; position:absolute; left:8px; top:-20px; width:42px; height:25px; border-radius:8px; background:#f7e9dc; border:3px solid #49384e; }
+  #roomBed::after { content:""; position:absolute; right:20%; top:5px; width:14px; height:14px; border-radius:50%; background:#ffe56e; box-shadow:20px 5px #ffe56e,40px -2px #ffe56e; }
+  #roomCrate { position:absolute; right:10%; bottom:17%; width:40px; height:36px; border:4px solid #49384e; border-radius:5px; background:#d9a34c; }
+  #roomCrate::after { content:"📼"; position:absolute; left:4px; top:4px; font-size:21px; }
+  #roomCaption { text-align:center; color:#55435f; font-size:11px; font-weight:700; margin:8px 0; }
+  #roomThemes { display:flex; gap:8px; margin-top:4px; }
+  #roomThemes button { flex:1; min-width:0; border:2px solid transparent; border-radius:999px; padding:8px 3px; background:#fff; color:#51415b; font-size:11px; font-weight:800; cursor:pointer; }
+  #roomThemes button[aria-pressed="true"] { border-color:#7b2d8b; background:#f1e2fa; }
+  .appBadge { display:inline-block; margin-left:3px; min-width:14px; border-radius:999px; padding:1px 4px; background:#ef5574; color:#fff; font-size:8px; vertical-align:2px; }
+  .appBadge.hidden { display:none; }
+  #mailList { display:flex; flex-direction:column; gap:8px; overflow:auto; padding:2px 1px; }
+  #mailList[hidden] { display:none; }
+  .mailItem { width:100%; border:0; border-radius:12px; padding:10px; background:#fff; color:#42334a; text-align:left; box-shadow:0 2px 6px rgba(0,0,0,.1); cursor:pointer; }
+  .mailItem.unread { background:#fff; box-shadow:inset 3px 0 #ef5574,0 2px 6px rgba(0,0,0,.1); }
+  .mailMeta { display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:10px; }
+  .mailSender { font-weight:900; } .mailDate { color:#84778a; white-space:nowrap; }
+  .mailSubject { margin-top:4px; font-size:12px; font-weight:800; }
+  .mailPreview { margin-top:3px; color:#716477; font-size:10px; line-height:1.35; }
+  #mailDetail[hidden] { display:none; }
+  #mailDetail { overflow:auto; border-radius:14px; padding:14px; background:#fff; color:#43374a; }
+  #mailBackToInbox { border:0; border-radius:999px; padding:7px 11px; background:#eee4f4; color:#51345f; font-weight:800; cursor:pointer; }
+  #mailFrom { margin:14px 0 4px; color:#716477; font-size:11px; }
+  #mailSubject { margin:0 0 12px; font-size:16px; line-height:1.25; }
+  #mailBody { margin:0; white-space:pre-line; font-size:12px; line-height:1.55; }
+  #mailLocalNote { margin-top:10px; color:#857a89; font-size:9px; text-align:center; }
+  #friendsList { display:flex; flex-direction:column; gap:9px; overflow:auto; }
+  .friendCard { display:flex; align-items:center; gap:9px; padding:9px; border-radius:13px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.1); }
+  .friendAvatar { width:48px; height:48px; flex:none; object-fit:cover; border:2px solid #e6d6ed; border-radius:50%; background:#f4eafa; }
+  .friendInfo { min-width:0; flex:1; color:#44354c; }
+  .friendName { font-size:12px; font-weight:900; }
+  .friendStatus { overflow:hidden; color:#76697c; font-size:10px; text-overflow:ellipsis; white-space:nowrap; }
+  .friendCard button { flex:none; border:0; border-radius:999px; padding:7px 9px; background:#eee2f5; color:#553667; font-size:10px; font-weight:800; cursor:pointer; }
+  #friendsNote { margin-top:10px; color:#857a89; font-size:9px; text-align:center; }
+  #myPlaceBack { border:0; border-radius:999px; padding:7px 11px; background:#eee4f4; color:#51345f; font-weight:800; cursor:pointer; }
+  #myPlaceCard { overflow:auto; border-radius:15px; padding:16px 14px; background:#fff; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,.12); }
+  #myPlaceAvatar { width:112px; height:112px; object-fit:cover; border:4px solid #e8d7f0; border-radius:50%; background:#f5ebfa; }
+  #myPlaceName { margin:8px 0 1px; color:#41314a; font-size:18px; font-weight:900; }
+  #myPlaceHandle { color:#7d6c84; font-size:11px; }
+  #myPlaceStatus { margin:12px 0; border-radius:10px; padding:10px; background:#f8f0fc; color:#53435c; font-size:12px; line-height:1.4; }
+  #myPlaceEdit { display:flex; flex-direction:column; gap:7px; margin-top:12px; text-align:left; }
+  #myPlaceEdit.hidden { display:none; }
+  #myPlaceEdit label { color:#63566a; font-size:10px; font-weight:800; }
+  #myPlaceInput { width:100%; box-sizing:border-box; border:1px solid #d9c9e1; border-radius:9px; padding:9px; font:inherit; font-size:12px; }
+  #myPlaceSave { border:0; border-radius:999px; padding:9px; background:#7b2d8b; color:#fff; font-size:12px; font-weight:800; cursor:pointer; }
+  #myPlaceNote { margin-top:10px; color:#857a89; font-size:9px; text-align:center; }
   /* brass-ring carousel game */
   #ringGame { position:fixed; inset:0; z-index:10; display:none;
     align-items:center; justify-content:center; background:rgba(5,5,12,.78); }
@@ -231,27 +310,58 @@
   #bowlThrow { background:#d68c45; }
   #bowlClose { position:absolute; top:6px; right:6px; width:32px; height:32px; border-radius:50%;
     border:none; background:#000; color:#fff; font-size:15px; font-weight:800; cursor:pointer; }
-  #ringCard { width:min(360px, 92vw); border-radius:18px; overflow:hidden; position:relative;
+  #ringCard { width:min(440px, 94vw); border-radius:18px; overflow:hidden; position:relative;
     border:4px solid #ffd23f; box-shadow:0 12px 60px rgba(0,0,0,.7); background:#201510; }
-  #ringCard img.bg { width:100%; display:block; }
-  #ringArm { position:absolute; left:6%; right:6%; top:34%; height:10px; background:#8a5a2b;
-    border-radius:6px; box-shadow:0 2px 4px rgba(0,0,0,.5); }
-  #ringZone { position:absolute; left:62%; top:calc(34% - 34px); width:64px; height:88px; margin-left:-32px;
-    border:3px dashed #ffd23f; border-radius:12px; background:rgba(255,210,63,.12);
-    animation:zonePulse 1s ease-in-out infinite; }
-  @keyframes zonePulse { 50% { background:rgba(255,210,63,.30); } }
-  #ringRing { position:absolute; left:0; top:calc(34% - 26px); width:44px; height:44px; margin-left:-22px;
-    border-radius:50%; border:9px solid #c0c0c0; box-sizing:border-box;
-    box-shadow:0 3px 6px rgba(0,0,0,.5); }
-  #ringRing.brass { border-color:#ffd23f; box-shadow:0 0 14px #ffd23f; }
-  #ringRing.grabbed { animation:ringPop .35s ease-out; }
-  @keyframes ringPop { 40% { transform:scale(1.5); } 100% { transform:scale(1); } }
-  #ringScore { position:absolute; top:10px; left:0; right:0; text-align:center; color:#fff;
-    font-weight:800; font-size:16px; text-shadow:0 2px 4px #000; }
-  #ringTitle { position:absolute; bottom:10px; left:0; right:0; text-align:center; color:#ffd23f;
-    font-weight:800; font-size:14px; text-shadow:0 2px 4px #000; }
-  #ringClose { position:absolute; top:8px; right:8px; width:36px; height:36px; border-radius:50%;
-    border:none; background:rgba(0,0,0,.55); color:#fff; font-size:18px; cursor:pointer; }
+  #ringScene { position:relative; width:100%; aspect-ratio:1.68; overflow:hidden;
+    background:linear-gradient(#9bd8f4 0%,#d7f1ee 52%,#f4d593 100%); }
+  #ringScene img.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; }
+  #ringScore { position:absolute; z-index:2; top:10px; left:10px; border-radius:999px; padding:7px 10px;
+    background:rgba(24,16,10,.82); color:#fff4c2; font-size:12px; font-weight:900; }
+  #ringTrack { position:absolute; z-index:1; left:7%; top:66%; width:86%; height:25%; border:2px solid rgba(255,238,180,.38);
+    border-radius:50%; box-shadow:0 0 0 4px rgba(60,35,19,.10), inset 0 0 8px rgba(0,0,0,.08); pointer-events:none; }
+  #ringConductor { position:absolute; z-index:2; left:50%; top:78%; width:32%; transform:translate(-50%,-50%); pointer-events:none; }
+  #ringConductor img { display:block; width:100%; height:auto; filter:drop-shadow(0 2px 2px rgba(36,18,5,.35)); }
+  #ringMounts { position:absolute; z-index:3; inset:0; pointer-events:none; }
+  .ringMount { position:absolute; width:clamp(58px,16vw,76px); transform:translate(-50%,-50%); filter:drop-shadow(0 2px 2px rgba(0,0,0,.45)); transition:filter .12s; }
+  .ringMount img.animal { display:block; width:100%; height:auto; animation:carouselRideFrames .84s steps(1,end) infinite; }
+  .ringMount:nth-child(2n) img.animal { animation-duration:.92s; }
+  .ringMount:nth-child(3n) img.animal { animation-duration:.76s; }
+  .ringMount.lean { filter:drop-shadow(0 0 9px #fff3a2); }
+  .ringMount.lean img.animal { animation-play-state:paused; transform:translateX(8px) rotate(8deg) scale(1.08); }
+  .ringMount .rider { position:absolute; width:26px; height:26px; right:0; top:-9px; border:2px solid white; border-radius:50%; object-fit:cover; background:#fff; box-shadow:0 1px 4px #38230d; }
+  @keyframes carouselRideFrames {
+    0% { transform:translateY(0) rotate(-2deg); }
+    25% { transform:translateY(-3px) rotate(0deg); }
+    50% { transform:translateY(1px) rotate(2deg); }
+    75% { transform:translateY(-2px) rotate(0deg); }
+  }
+  #ringDispenser { position:absolute; z-index:5; right:5%; top:78%; width:52px; height:70px; transform:translateY(-50%);
+    border:3px solid #69431e; border-radius:9px 9px 5px 5px; background:linear-gradient(90deg,#a4692e,#edc176 38%,#9b6128);
+    box-shadow:0 4px 9px rgba(0,0,0,.6); display:flex; align-items:flex-end; justify-content:center; padding-bottom:7px; box-sizing:border-box; }
+  #ringDispenser::before { content:"RINGS"; position:absolute; top:-18px; left:50%; transform:translateX(-50%); border-radius:4px; padding:2px 5px;
+    background:#6b291d; color:#fff1bd; font-size:8px; font-weight:900; letter-spacing:.6px; }
+  #ringDispenser::after { content:""; position:absolute; right:100%; top:44%; width:20px; height:8px; border-radius:4px 0 0 4px; background:#6d492a; box-shadow:0 2px 3px #36210f; }
+  #ringRack { position:relative; width:40px; height:32px; margin-bottom:1px; }
+  .ringLoop { position:absolute; width:18px; height:18px; box-sizing:border-box; border:4px solid #d0d5d5;
+    border-radius:50%; box-shadow:0 1px 3px rgba(0,0,0,.55); }
+  #ringRack .ringLoop:nth-child(1) { left:0; top:12px; }
+  #ringRack .ringLoop:nth-child(2) { left:7px; top:6px; }
+  #ringRack .ringLoop:nth-child(3) { left:14px; top:12px; }
+  #ringRack .ringLoop:nth-child(4) { left:8px; top:14px; }
+  #ringStack { position:absolute; z-index:2; right:1px; top:0; width:24px; height:24px; border-radius:50%;
+    border:6px solid #c4c9ca; box-sizing:border-box; background:rgba(255,255,255,.08);
+    box-shadow:0 2px 4px rgba(0,0,0,.6); transition:opacity .12s, transform .12s; }
+  #ringStack.brass { border-color:#ffd23f; box-shadow:0 0 15px #ffd23f; }
+  #ringStack.empty { opacity:.20; transform:scale(.75); }
+  #ringHUD { padding:11px 13px 12px; text-align:center; background:#25180f; }
+  #ringTitle { min-height:34px; display:flex; align-items:center; justify-content:center; color:#fff0b1; font-weight:900; font-size:13px; }
+  #ringApproach { height:8px; margin:6px 5px 10px; border-radius:99px; background:#4c3a2b; overflow:hidden; }
+  #ringApproachFill { width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg,#74d27c,#ffde56,#f48745); transition:width .06s linear; }
+  #ringGrab { width:100%; border:0; border-radius:999px; padding:12px; background:#ffd23f; color:#38230d; font-size:14px; font-weight:1000; letter-spacing:.6px; cursor:pointer; touch-action:manipulation; }
+  #ringGrab:active { transform:scale(.98); }
+  #ringTip { margin-top:7px; color:#c8b69e; font-size:10px; }
+  #ringClose { position:absolute; z-index:6; top:8px; right:8px; width:36px; height:36px; border-radius:50%;
+    border:none; background:rgba(0,0,0,.65); color:#fff; font-size:18px; cursor:pointer; }
   #squirmy .felisface, #squirmy .berrytag { display:none; } /* Felis lives in the world now, not the corner */
   #toast { position:fixed; left:50%; bottom:calc(110px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%);
     background:rgba(10,10,20,.9); color:#fff; padding:8px 18px; border-radius:999px;
@@ -299,7 +409,6 @@
     <button id="selHim" class="char-card"><canvas id="portHim" width="90" height="110"></canvas><span>Kyle</span><span class="badge">✓</span></button>
     <button id="selHer" class="char-card"><canvas id="portHer" width="90" height="110"></canvas><span>Rochelle</span><span class="badge">✓</span></button>
   </div>
-  <div class="menu-note">choose your hero &mdash; they&rsquo;re the one who dives in 🌪️</div>
 </div>
 <div id="pauseOverlay"><div>⏸ Paused</div><img id="resumeSprite" src="game-assets/resume-button.webp" alt="Resume"></div>
 <div id="rotateScreen">
@@ -329,16 +438,77 @@
       <div class="phead"><div class="back" data-back>‹</div><div class="ptitle">BAM</div></div>
       <img id="bamImg" src="game-assets/bam.webp" alt="BAM conversation">
     </div>
+    <div id="pEvents" class="pscreen">
+      <div class="phead"><div class="back" data-back>‹</div><div class="ptitle">Events</div></div>
+      <div id="eventList">
+        <article class="eventCard"><h3>🎳 Meyers Snort Hole</h3><p>Step up, line up a shot, and see how many pins you can knock down.</p><button id="joinBowlEvent" type="button">Bowl a frame</button></article>
+        <article class="eventCard"><h3>🎠 The Mental Carousel</h3><p>Grab the brass rings as they swing past. Steel rings don’t count!</p><button id="joinCarouselEvent" type="button">Play ring toss</button></article>
+      </div>
+      <div class="eventNote">More BROKENSPORT events are on the way.</div>
+    </div>
+    <div id="pRoom" class="pscreen">
+      <div class="phead"><div class="back" data-back>‹</div><div class="ptitle" id="roomTitle">Room</div></div>
+      <div id="roomScene" data-theme="sky" aria-label="Your starter bedroom preview">
+        <div class="roomWall"></div><div class="roomFloor"></div><div id="roomWindow" aria-hidden="true"></div>
+        <div id="roomPoster" aria-hidden="true">BATTLE<br>OF THE<br>BANDS<br><span>’96</span></div>
+        <div id="roomBed" aria-hidden="true"></div><div id="roomCrate" aria-hidden="true"></div>
+      </div>
+      <div id="roomCaption">Pick a wall color for your starter room.</div>
+      <div id="roomThemes" aria-label="Room wall colors">
+        <button type="button" data-room-theme="sky" aria-pressed="true">🌤 Sky</button>
+        <button type="button" data-room-theme="purple" aria-pressed="false">💜 Grape</button>
+        <button type="button" data-room-theme="mint" aria-pressed="false">🌿 Mint</button>
+      </div>
+    </div>
+    <div id="pMailbox" class="pscreen">
+      <div class="phead"><div class="back" data-back>‹</div><div class="ptitle">Mailbox</div><span id="mailUnreadCount" class="appBadge" aria-live="polite">2 new</span></div>
+      <div id="mailList" role="list" aria-label="Inbox messages"></div>
+      <div id="mailDetail" hidden>
+        <button id="mailBackToInbox" type="button">‹ Inbox</button>
+        <div id="mailFrom"></div><h2 id="mailSubject"></h2><p id="mailBody"></p>
+      </div>
+      <div id="mailLocalNote">BROKENSPORT local story inbox</div>
+    </div>
+    <div id="pFriends" class="pscreen">
+      <div class="phead"><div class="back" data-back>‹</div><div class="ptitle">Friends</div></div>
+      <div id="friendsList" role="list" aria-label="Local story cast"></div>
+      <div id="friendsNote">Your BROKENSPORT story cast · profiles are stored on this device</div>
+    </div>
+    <div id="pMyPlace" class="pscreen">
+      <div class="phead"><button id="myPlaceBack" type="button">‹ Back</button><div class="ptitle">MyPlace</div></div>
+      <div id="myPlaceCard">
+        <img id="myPlaceAvatar" alt="Profile avatar">
+        <div id="myPlaceName"></div><div id="myPlaceHandle"></div>
+        <div id="myPlaceStatus" aria-live="polite"></div>
+        <div id="myPlaceEdit"><label for="myPlaceInput">Your status (up to 60 characters)</label><input id="myPlaceInput" maxlength="60" type="text" autocomplete="off"><button id="myPlaceSave" type="button">Save status</button></div>
+      </div>
+      <div id="myPlaceNote">Local profile preview · not shared online</div>
+    </div>
+    <div id="pWeedsweeper" class="pscreen">
+      <div class="phead"><div class="back" data-back>‹</div><div class="ptitle">WEEDSWEEPER</div></div>
+      <div id="weedInfo"><span id="weedCount">🌿 10 weeds</span><span id="weedSafe">0 / 54 clear</span></div>
+      <div id="weedStatus" role="status" aria-live="polite">Clear the patch. Avoid the weeds!</div>
+      <div id="weedBoard" role="group" aria-label="WEEDSWEEPER field"></div>
+      <div id="weedControls"><button id="weedFlagBtn" type="button" aria-pressed="false">🚩 Flag mode</button><button id="weedResetBtn" type="button">↻ New patch</button></div>
+    </div>
   </div>
 </div>
 <div id="ringGame">
   <div id="ringCard">
-    <img class="bg" src="game-assets/carousel-interior-chibi.webp" alt="The Mental Carousel">
-    <div id="ringScore">🎠 brass rings: 0</div>
-    <div id="ringArm"></div>
-    <div id="ringZone"></div>
-    <div id="ringRing"></div>
-    <div id="ringTitle">GRAB THE BRASS RING! tap when it&#8217;s gold</div>
+    <div id="ringScene">
+      <img class="bg" src="game-assets/carousel-base-clean.png" alt="Carousel with its central opening clear">
+      <div id="ringScore" aria-live="polite">🥈 0 regular · 🟡 0 brass</div>
+      <div id="ringTrack" aria-hidden="true"></div>
+      <div id="ringConductor" aria-hidden="true"><img src="game-assets/carousel-organ.webp" alt=""></div>
+      <div id="ringMounts" aria-hidden="true"></div>
+      <div id="ringDispenser" aria-label="Ring dispenser stocked with regular rings"><div id="ringRack" aria-hidden="true"><i class="ringLoop"></i><i class="ringLoop"></i><i class="ringLoop"></i><i class="ringLoop"></i><div id="ringStack"></div></div></div>
+    </div>
+    <div id="ringHUD">
+      <div id="ringTitle" role="status" aria-live="polite">Watch the dispenser. Lean out when you pass!</div>
+      <div id="ringApproach" aria-label="Distance to the dispenser"><div id="ringApproachFill"></div></div>
+      <button id="ringGrab" type="button">LEAN &amp; GRAB</button>
+      <div id="ringTip">Most rings are regular. A brass ring is a rare catch.</div>
+    </div>
     <button id="ringClose" aria-label="Close">✕</button>
   </div>
 </div>
@@ -414,7 +584,7 @@ const grassImg = new Image(); grassImg.src = 'game-assets/grass-strip.webp';
 const theatreImg = new Image(); theatreImg.src = 'game-assets/logan-state-theatre-1984.jpg';
 const carouselImg = new Image(); carouselImg.src = 'game-assets/carousel-building.webp';
 const cGoatImg = new Image(); cGoatImg.src = 'game-assets/carousel-goat.webp';
-const cGiraffeImg = new Image(); cGiraffeImg.src = 'game-assets/carousel-giraffe.webp';
+const cGiraffeImg = new Image(); cGiraffeImg.src = 'game-assets/carousel-giraffe-clean.png';
 const cTigerImg = new Image(); cTigerImg.src = 'game-assets/carousel-tiger.webp';
 const scaryRockImg = new Image(); scaryRockImg.src = 'game-assets/berrypatch-rock-v2.webp';
 const rinkImg = new Image(); rinkImg.src = 'game-assets/rink-v3.webp';
@@ -475,6 +645,11 @@ const keys = {};
 
 window.addEventListener('keydown', e => {
   if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key)) e.preventDefault();
+  if (ringGame.classList.contains('open')) {
+    if (e.key === ' ' || e.key === 'ArrowUp') tryGrabRing();
+    else if (e.key === 'Escape') closeRingGame();
+    return;
+  }
   if (bowlGameOpen()) {
     if (e.key === 'ArrowLeft') nudgeBowl(-1);
     else if (e.key === 'ArrowRight') nudgeBowl(1);
@@ -1173,9 +1348,14 @@ function drawIntroSprite(img, cx, cy, h, flip) {
 function animFrame(S, av) {
   const set = av.moving ? S.walk : S.idle;
   const fps = av.moving ? 10 : 3;
-  return set[Math.floor(av.animT * fps) % set.length];
+  if (!set.length) return null;
+  // `%` preserves the sign of its left operand, so a negative animation
+  // delta can otherwise produce an invalid negative array index.
+  const frameIndex = ((Math.floor(av.animT * fps) % set.length) + set.length) % set.length;
+  return set[frameIndex];
 }
 function drawAvatar(x, img, f, cx, feetY, heightPx, dir) {
+  if (!f) return 0;
   const dw = heightPx * (f.w / f.h);
   const dx = cx - dw / 2, dy = feetY - heightPx;
   x.save();
@@ -1947,21 +2127,185 @@ document.querySelectorAll('[data-back]').forEach(b =>
 
 const APPS = [
   ['🚪','Room'], ['⭐','Events'], ['📮','Mailbox'], ['👥','Friends'],
-  ['💬','BAM'], ['🥚','TamaGotcha'], ['🌐','MyPlace']
+  ['💬','BAM'], ['🥚','TamaGotcha'], ['🌐','MyPlace'], ['🌿','WEEDSWEEPER']
 ];
 const grid = document.getElementById('appGrid');
 APPS.forEach(([ico, name]) => {
   const d = document.createElement('div');
-  d.className = 'app';
+  d.className = 'app'; d.dataset.app = name;
   d.innerHTML = '<span class="ico">' + ico + '</span>' + name;
   d.addEventListener('click', () => {
     AudioSys.sfx('click');
     if (name === 'TamaGotcha') showScreen('pTama');
     else if (name === 'BAM') showScreen('pBam');
+    else if (name === 'Events') showScreen('pEvents');
+    else if (name === 'Mailbox') { renderMailbox(); showScreen('pMailbox'); }
+    else if (name === 'Friends') { renderFriends(); showScreen('pFriends'); }
+    else if (name === 'MyPlace') openMyPlace('you', 'pHome');
+    else if (name === 'Room') { updateRoomUI(); showScreen('pRoom'); }
+    else if (name === 'WEEDSWEEPER') { resetWeedGame(); showScreen('pWeedsweeper'); }
     else toast(name + ' — coming in v4');
   });
   grid.appendChild(d);
 });
+document.getElementById('joinBowlEvent').addEventListener('click', () => { AudioSys.sfx('click'); openBowlGame(); });
+document.getElementById('joinCarouselEvent').addEventListener('click', () => { AudioSys.sfx('click'); openRingGame(); });
+
+// ---- Mailbox: locally stored read state for story and event notes ----
+const MAIL_MESSAGES = [
+  { id:'welcome', from:'Felis', date:'Today', subject:'Hey, new kid', preview:'Welcome to Brokensport. Here’s the quick version…', body:'Hey, new kid!\n\nWelcome to BROKENSPORT. It’s a lot like home, except the mall is dying and the arcade is somehow still thriving.\n\nTake a look around, check your phone, and don’t be afraid to ask me for help. We’ll find your person.\n\n— Felis' },
+  { id:'events', from:'BROKENSPORT Bulletin', date:'Today', subject:'Things to do around town', preview:'Bowling, brass rings, and a little phone game…', body:'This week around BROKENSPORT:\n\n• Bowl a frame at Meyers Snort Hole.\n• Try for brass rings at the Mental Carousel.\n• Open WEEDSWEEPER on your phone and clear a patch.\n\nUse the Events app for the local activities. See you out there!' }
+];
+const mailList = document.getElementById('mailList');
+const mailDetail = document.getElementById('mailDetail');
+const mailUnreadCount = document.getElementById('mailUnreadCount');
+const mailFrom = document.getElementById('mailFrom');
+const mailSubject = document.getElementById('mailSubject');
+const mailBody = document.getElementById('mailBody');
+const mailRead = new Set();
+try {
+  const savedMailRead = JSON.parse(localStorage.getItem('heysup_mail_read') || '[]');
+  if (Array.isArray(savedMailRead)) savedMailRead.filter(id => typeof id === 'string').forEach(id => mailRead.add(id));
+} catch (e) {}
+function renderMailbox() {
+  const unread = MAIL_MESSAGES.filter(m => !mailRead.has(m.id)).length;
+  mailUnreadCount.textContent = unread ? unread + ' new' : 'All read';
+  mailUnreadCount.classList.toggle('hidden', unread === 0);
+  const app = grid.querySelector('[data-app="Mailbox"]');
+  if (app) {
+    let badge = app.querySelector('.appBadge');
+    if (unread && !badge) { badge = document.createElement('span'); badge.className = 'appBadge'; app.appendChild(badge); }
+    if (badge) { badge.textContent = unread || ''; badge.classList.toggle('hidden', unread === 0); }
+  }
+  mailList.replaceChildren();
+  MAIL_MESSAGES.forEach(message => {
+    const isUnread = !mailRead.has(message.id);
+    const item = document.createElement('button');
+    item.type = 'button'; item.className = 'mailItem' + (isUnread ? ' unread' : ''); item.setAttribute('role','listitem');
+    const meta = document.createElement('div'); meta.className = 'mailMeta';
+    const sender = document.createElement('span'); sender.className = 'mailSender'; sender.textContent = (isUnread ? '● ' : '') + message.from;
+    const date = document.createElement('span'); date.className = 'mailDate'; date.textContent = message.date;
+    meta.append(sender,date);
+    const subject = document.createElement('div'); subject.className = 'mailSubject'; subject.textContent = message.subject;
+    const preview = document.createElement('div'); preview.className = 'mailPreview'; preview.textContent = message.preview;
+    item.append(meta,subject,preview);
+    item.addEventListener('click', () => openMail(message));
+    mailList.appendChild(item);
+  });
+}
+function openMail(message) {
+  mailRead.add(message.id);
+  try { localStorage.setItem('heysup_mail_read', JSON.stringify([...mailRead])); } catch (e) {}
+  mailFrom.textContent = 'From ' + message.from + ' · ' + message.date;
+  mailSubject.textContent = message.subject;
+  mailBody.textContent = message.body;
+  mailList.hidden = true; mailDetail.hidden = false;
+  renderMailbox();
+}
+document.getElementById('mailBackToInbox').addEventListener('click', () => {
+  mailDetail.hidden = true; mailList.hidden = false; renderMailbox();
+});
+renderMailbox();
+
+// ---- Friends and MyPlace: a local story-cast directory and profile card ----
+const friendsList = document.getElementById('friendsList');
+const myPlaceAvatar = document.getElementById('myPlaceAvatar');
+const myPlaceName = document.getElementById('myPlaceName');
+const myPlaceHandle = document.getElementById('myPlaceHandle');
+const myPlaceStatus = document.getElementById('myPlaceStatus');
+const myPlaceEdit = document.getElementById('myPlaceEdit');
+const myPlaceInput = document.getElementById('myPlaceInput');
+let myPlaceProfileId = 'you', myPlaceOrigin = 'pHome';
+function currentHero() {
+  return char === 'him'
+    ? { id:'kyle', name:'Kyle', handle:'@kyle', avatar:'game-assets/portrait-him.webp' }
+    : { id:'rochelle', name:'Rochelle', handle:'@rochelle', avatar:'game-assets/portrait-her.webp' };
+}
+function partnerHero() {
+  return char === 'him'
+    ? { id:'rochelle', name:'Rochelle', handle:'@rochelle', avatar:'game-assets/portrait-her.webp' }
+    : { id:'kyle', name:'Kyle', handle:'@kyle', avatar:'game-assets/portrait-him.webp' };
+}
+function localStatus() {
+  try { return localStorage.getItem('heysup_myplace_status') || 'Finding my way around BROKENSPORT.'; }
+  catch (e) { return 'Finding my way around BROKENSPORT.'; }
+}
+function profileInfo(id) {
+  if (id === 'felis') return { id:'felis', name:'Felis', handle:'@squirmy', avatar:'game-assets/felis.webp', status:'Your local guide. Knows every shortcut in town.' };
+  if (id === 'partner') {
+    const p = partnerHero();
+    return { ...p, status:'Somewhere in BROKENSPORT. Keep exploring to find them.' };
+  }
+  const hero = currentHero();
+  return { ...hero, status:localStatus() };
+}
+function renderFriends() {
+  friendsList.replaceChildren();
+  const contacts = [
+    { key:'you', ...profileInfo('you'), label:'You' },
+    { key:'partner', ...profileInfo('partner'), label:'Your partner' },
+    { key:'felis', ...profileInfo('felis'), label:'Local guide' }
+  ];
+  contacts.forEach(contact => {
+    const card = document.createElement('div'); card.className = 'friendCard'; card.setAttribute('role','listitem');
+    const avatar = document.createElement('img'); avatar.className = 'friendAvatar'; avatar.src = contact.avatar; avatar.alt = '';
+    const info = document.createElement('div'); info.className = 'friendInfo';
+    const name = document.createElement('div'); name.className = 'friendName'; name.textContent = contact.name + ' · ' + contact.label;
+    const status = document.createElement('div'); status.className = 'friendStatus'; status.textContent = contact.status;
+    info.append(name,status);
+    const view = document.createElement('button'); view.type = 'button'; view.textContent = 'View';
+    view.setAttribute('aria-label','View ' + contact.name + ' on MyPlace');
+    view.addEventListener('click', () => openMyPlace(contact.key, 'pFriends'));
+    card.append(avatar,info,view); friendsList.appendChild(card);
+  });
+}
+function openMyPlace(id, origin) {
+  myPlaceProfileId = id; myPlaceOrigin = origin;
+  const profile = profileInfo(id);
+  myPlaceAvatar.src = profile.avatar; myPlaceAvatar.alt = profile.name + ' profile picture';
+  myPlaceName.textContent = profile.name; myPlaceHandle.textContent = profile.handle;
+  myPlaceStatus.textContent = profile.status;
+  const editable = id === 'you';
+  myPlaceEdit.classList.toggle('hidden', !editable);
+  myPlaceInput.value = editable ? localStatus() : '';
+  showScreen('pMyPlace');
+}
+document.getElementById('myPlaceBack').addEventListener('click', () => {
+  if (myPlaceOrigin === 'pFriends') renderFriends();
+  showScreen(myPlaceOrigin);
+});
+document.getElementById('myPlaceSave').addEventListener('click', () => {
+  const status = myPlaceInput.value.trim().slice(0,60) || 'Finding my way around BROKENSPORT.';
+  try { localStorage.setItem('heysup_myplace_status', status); } catch (e) {}
+  myPlaceInput.value = status; myPlaceStatus.textContent = status;
+  AudioSys.sfx('click'); toast('MyPlace status saved on this device.');
+});
+
+// ---- Room: locally saved starter-bedroom wall colors ----
+const roomScene = document.getElementById('roomScene');
+const roomTitle = document.getElementById('roomTitle');
+const roomCaption = document.getElementById('roomCaption');
+const roomThemes = ['sky','purple','mint'];
+let roomTheme = 'sky';
+try {
+  const savedRoomTheme = localStorage.getItem('heysup_room_theme');
+  if (roomThemes.includes(savedRoomTheme)) roomTheme = savedRoomTheme;
+} catch (e) {}
+function updateRoomUI() {
+  const playerName = char === 'him' ? 'Kyle' : 'Rochelle';
+  roomTitle.textContent = playerName + "'s Room";
+  roomScene.dataset.theme = roomTheme;
+  roomCaption.textContent = 'Pick a wall color for ' + playerName + "'s starter room.";
+  document.querySelectorAll('[data-room-theme]').forEach(button => {
+    const selected = button.dataset.roomTheme === roomTheme;
+    button.setAttribute('aria-pressed', String(selected));
+  });
+}
+document.querySelectorAll('[data-room-theme]').forEach(button => button.addEventListener('click', () => {
+  roomTheme = button.dataset.roomTheme;
+  try { localStorage.setItem('heysup_room_theme', roomTheme); } catch (e) {}
+  AudioSys.sfx('click'); updateRoomUI();
+}));
 
 // TamaGotcha mini-app
 const pet = { hunger: 80, happiness: 80 };
@@ -1990,76 +2334,236 @@ setInterval(() => {
 }, 2000);
 petUI();
 
+// ---- WEEDSWEEPER: a phone-sized single-player minesweeper field ----
+const WEED_ROWS = 8, WEED_COLS = 8, WEED_MINES = 10;
+const weedBoard = document.getElementById('weedBoard');
+const weedStatus = document.getElementById('weedStatus');
+const weedCount = document.getElementById('weedCount');
+const weedSafe = document.getElementById('weedSafe');
+const weedFlagBtn = document.getElementById('weedFlagBtn');
+let weedCells = [], weedFlagMode = false, weedEnded = false, weedRevealed = 0;
+function updateWeedUI() {
+  const flags = weedCells.filter(c => c.flagged).length;
+  weedCount.textContent = '🌿 ' + Math.max(0, WEED_MINES - flags) + ' weeds';
+  weedSafe.textContent = weedRevealed + ' / ' + (WEED_ROWS * WEED_COLS - WEED_MINES) + ' clear';
+  weedFlagBtn.classList.toggle('active', weedFlagMode);
+  weedFlagBtn.setAttribute('aria-pressed', String(weedFlagMode));
+}
+function weedNeighbors(index) {
+  const row = Math.floor(index / WEED_COLS), col = index % WEED_COLS, out = [];
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+    if (!dx && !dy) continue;
+    const y = row + dy, x = col + dx;
+    if (y >= 0 && y < WEED_ROWS && x >= 0 && x < WEED_COLS) out.push(y * WEED_COLS + x);
+  }
+  return out;
+}
+function plantWeeds(safeIndex) {
+  const choices = weedCells.map((_, i) => i).filter(i => i !== safeIndex && !weedNeighbors(safeIndex).includes(i));
+  for (let i = choices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1)); [choices[i], choices[j]] = [choices[j], choices[i]];
+  }
+  for (const i of choices.slice(0, WEED_MINES)) weedCells[i].mine = true;
+  for (let i = 0; i < weedCells.length; i++) weedCells[i].near = weedNeighbors(i).filter(n => weedCells[n].mine).length;
+}
+function revealWeed(index) {
+  const cell = weedCells[index];
+  if (weedEnded || !cell || cell.revealed || cell.flagged) return;
+  if (!weedCells.some(c => c.mine)) plantWeeds(index);
+  if (cell.mine) {
+    weedEnded = true; weedStatus.textContent = '🌿 You found a weed! Tap New patch to try again.';
+    weedCells.forEach((c, i) => {
+      c.el.disabled = true;
+      if (c.mine) { c.revealed = true; c.el.textContent = '🌿'; c.el.classList.add('revealed'); c.el.setAttribute('aria-label', 'Weed on patch tile ' + (i + 1)); }
+    });
+    updateWeedUI(); return;
+  }
+  cell.revealed = true; weedRevealed++;
+  cell.el.classList.add('revealed'); cell.el.disabled = true;
+  cell.el.textContent = cell.near ? String(cell.near) : '';
+  cell.el.setAttribute('aria-label', cell.near ? cell.near + ' weeds near tile ' + (index + 1) : 'Clear patch tile ' + (index + 1));
+  if (cell.near) cell.el.style.color = ['','#287c53','#2670ad','#b34e47','#7351a2','#af7628','#287f82','#6c4a42','#555'][cell.near];
+  else for (const n of weedNeighbors(index)) if (!weedCells[n].revealed && !weedCells[n].flagged) revealWeed(n);
+  if (weedRevealed === WEED_ROWS * WEED_COLS - WEED_MINES) {
+    weedEnded = true; weedStatus.textContent = '🌼 Patch cleared! Nice work.';
+    weedCells.forEach(c => { c.el.disabled = true; });
+  }
+  updateWeedUI();
+}
+function resetWeedGame() {
+  weedCells = Array.from({length: WEED_ROWS * WEED_COLS}, () => ({mine:false,near:0,revealed:false,flagged:false,el:null}));
+  weedFlagMode = false; weedEnded = false; weedRevealed = 0;
+  weedStatus.textContent = 'Clear the patch. Avoid the weeds!';
+  weedBoard.replaceChildren();
+  weedCells.forEach((cell, i) => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.setAttribute('aria-label', 'Covered patch tile ' + (i + 1));
+    button.addEventListener('click', () => {
+      if (weedEnded) return;
+      if (weedFlagMode) {
+        if (cell.revealed) return;
+        cell.flagged = !cell.flagged; button.textContent = cell.flagged ? '🚩' : '';
+        button.setAttribute('aria-label', (cell.flagged ? 'Flagged' : 'Covered') + ' patch tile ' + (i + 1));
+        updateWeedUI();
+      } else revealWeed(i);
+    });
+    cell.el = button; weedBoard.appendChild(button);
+  });
+  updateWeedUI();
+}
+weedFlagBtn.addEventListener('click', () => { weedFlagMode = !weedFlagMode; updateWeedUI(); });
+document.getElementById('weedResetBtn').addEventListener('click', resetWeedGame);
+
 // ---- brass-ring carousel game (Riverslide Park) ----
 const ringGame = document.getElementById('ringGame');
 const ringCard = document.getElementById('ringCard');
-const ringRing = document.getElementById('ringRing');
-const ringZone = document.getElementById('ringZone');
+const ringScene = document.getElementById('ringScene');
+const ringMountsEl = document.getElementById('ringMounts');
+const RING_ANIMALS = [
+  ['carousel-horse-rainbow-clean.png', 'Rainbow carousel horse'],
+  ['carousel-giraffe-clean.png', 'Spotted carousel giraffe'],
+  ['carousel-horse-spotted.webp', 'Spotted carousel horse'],
+  ['carousel-horse-white.webp', 'White carousel horse'],
+  ['carousel-horse-blue.webp', 'Blue carousel horse'],
+  ['carousel-goat.webp', 'Orange carousel goat'],
+  ['carousel-goat-brown.webp', 'Brown carousel goat'],
+  ['carousel-tiger.webp', 'Carousel tiger'],
+  ['carousel-lion.webp', 'Carousel lion'],
+  ['carousel-deer.webp', 'Carousel deer']
+];
+const ringMounts = RING_ANIMALS.map((animal, i) => {
+  const mount = document.createElement('div');
+  mount.className = 'ringMount' + (i === 0 ? ' player' : '');
+  mount.innerHTML = '<img class="animal" src="game-assets/' + animal[0] + '" alt="">' +
+    (i === 0 ? '<img class="rider" src="game-assets/portrait-him.webp" alt="">' : '');
+  mount.firstElementChild.style.animationDelay = (-i * 0.11) + 's';
+  ringMountsEl.appendChild(mount);
+  return mount;
+});
+const ringPlayerMount = ringMounts[0];
+const ringStack = document.getElementById('ringStack');
 const ringScoreEl = document.getElementById('ringScore');
-const RING_TOTAL = 12, RING_ZONE_X = 0.62;
+const ringTitle = document.getElementById('ringTitle');
+const ringApproachFill = document.getElementById('ringApproachFill');
+const ringGrabButton = document.getElementById('ringGrab');
+const RING_TOTAL = 8, RING_APPROACH = 0.76, RING_GRAB_WINDOW = 0.19, RING_TURN = Math.PI * 2;
 let ringState = null, ringLast = 0;
 function openRingGame() {
   if (ringState && ringState.live) return;
-  ringState = { i: 0, score: 0, x: -0.08, brass: false, speed: 0.3, live: true };
-  ringScoreEl.textContent = '🎠 brass rings: 0';
+  ringState = { passes: 0, regular: 0, brass: 0, misses: 0, angle: -1.35,
+    nextGate: -RING_APPROACH, speed: 1.85, active: false, caught: false,
+    rare: false, endAngle: (RING_TOTAL - 1) * RING_TURN + RING_APPROACH, live: true };
+  ringPlayerMount.querySelector('.rider').src = 'game-assets/portrait-' + char + '.webp';
+  ringScoreEl.textContent = '🥈 0 regular · 🟡 0 brass';
+  ringTitle.textContent = 'Watch the dispenser. Lean out when you pass!';
+  ringApproachFill.style.width = '0%';
+  ringStack.classList.add('empty');
+  ringStack.classList.remove('brass');
   ringGame.classList.add('open');
   AudioSys.sfx('open');
-  nextRing();
+  renderRingMount();
   ringLast = 0;
   requestAnimationFrame(ringTick);
 }
-function nextRing() {
+function ringRelativeAngle(angle) {
+  return Math.atan2(Math.sin(angle), Math.cos(angle));
+}
+function renderRingMount() {
   const s = ringState;
-  if (!s || !s.live) return;
-  if (s.i >= RING_TOTAL) { endRingGame(); return; }
-  s.i++;
-  s.brass = Math.random() < 0.45;
-  s.x = -0.08;
-  s.speed = 0.30 + s.i * 0.022;
-  ringRing.classList.toggle('brass', s.brass);
-  ringRing.style.left = (s.x * 100) + '%';
+  if (!s) return;
+  const w = ringScene.clientWidth, h = ringScene.clientHeight;
+  const cx = w * 0.50, cy = h * 0.78, rx = w * 0.39, ry = h * 0.15;
+  const spacing = RING_TURN / ringMounts.length;
+  ringMounts.forEach((mount, i) => {
+    const a = ringRelativeAngle(s.angle + i * spacing);
+    const front = (Math.sin(a) + 1) / 2;
+    const scale = 0.72 + front * 0.30;
+    mount.style.left = (cx + Math.cos(a) * rx) + 'px';
+    mount.style.top = (cy + Math.sin(a) * ry) + 'px';
+    mount.style.zIndex = Math.sin(a) > 0 ? '4' : '2';
+    mount.style.transform = 'translate(-50%,-50%) scale(' + scale + ') scaleX(' + (Math.cos(a) < 0 ? '-1' : '1') + ')';
+  });
+  const a = ringRelativeAngle(s.angle);
+  const distance = Math.abs(a);
+  const progress = Math.max(0, Math.min(1, 1 - distance / RING_APPROACH));
+  ringApproachFill.style.width = (progress * 100) + '%';
+  if (s.active && !s.caught) {
+    if (distance <= RING_GRAB_WINDOW) ringTitle.textContent = 'NOW! Lean out and grab the ring!';
+    else if (a < 0) ringTitle.textContent = s.rare ? 'Brass ring! Get ready to lean out!' : 'Ring coming — get ready to lean!';
+  }
 }
 function ringTick(t) {
   const s = ringState;
   if (!s || !s.live) return;
   const dt = Math.min(0.05, ringLast ? (t - ringLast) / 1000 : 0.016);
   ringLast = t;
-  s.x += s.speed * dt;
-  if (s.x > 1.08) nextRing();
-  else ringRing.style.left = (s.x * 100) + '%';
+  const previousAngle = s.angle;
+  s.angle += s.speed * dt;
+  if (previousAngle < s.nextGate && s.angle >= s.nextGate && s.passes < RING_TOTAL) {
+    s.passes++;
+    s.active = true;
+    s.caught = false;
+    s.rare = Math.random() < 0.14;
+    ringStack.classList.toggle('brass', s.rare);
+    ringStack.classList.remove('empty');
+    ringTitle.textContent = s.rare ? 'A rare brass ring is ready — time your grab!' : 'A regular ring is ready — time your grab!';
+    s.nextGate += RING_TURN;
+  }
+  const relative = ringRelativeAngle(s.angle);
+  if (s.active && relative > RING_APPROACH) {
+    if (!s.caught) {
+      s.misses++;
+      ringTitle.textContent = 'Too late! The dispenser is behind you.';
+    }
+    s.active = false;
+    ringStack.classList.add('empty');
+  }
+  if (s.passes >= RING_TOTAL && s.angle >= s.endAngle) endRingGame();
+  renderRingMount();
   if (s.live) requestAnimationFrame(ringTick);
 }
 function endRingGame() {
   const s = ringState;
-  const n = s ? s.score : 0;
+  if (!s || !s.live) return;
   if (s) s.live = false;
   ringGame.classList.remove('open');
   AudioSys.sfx('win');
-  toast('🎠 ' + n + ' brass ring' + (n === 1 ? '' : 's') + ' — GRAB THE BRASS RING!');
+  toast('🎠 ' + s.regular + ' regular, ' + s.brass + ' brass ring' + (s.brass === 1 ? '' : 's') + ' · ' + s.misses + ' missed');
 }
 function closeRingGame() {
   if (ringState) ringState.live = false;
   ringGame.classList.remove('open');
   AudioSys.sfx('close');
 }
-ringCard.addEventListener('click', e => {
-  if (e.target.id === 'ringClose') return;
+function tryGrabRing() {
   const s = ringState;
   if (!s || !s.live) return;
-  const hw = 44 / ringCard.clientWidth;
-  if (Math.abs(s.x - RING_ZONE_X) < hw) {
-    if (s.brass) {
-      s.score++;
-      ringScoreEl.textContent = '🎠 brass rings: ' + s.score;
-      AudioSys.sfx('coin');
-      ringRing.classList.remove('grabbed'); void ringRing.offsetWidth; ringRing.classList.add('grabbed');
-    } else {
-      AudioSys.sfx('click');
-      toast('steel ring — not brass!');
-    }
-    nextRing();
+  const distance = Math.abs(ringRelativeAngle(s.angle));
+  if (!s.active || s.caught) {
+    ringTitle.textContent = s.passes >= RING_TOTAL ? 'Last pass — watch for the next ring!' : 'Wait for your animal to reach the dispenser.';
+    return;
   }
-});
+  if (distance > RING_GRAB_WINDOW) {
+    ringTitle.textContent = ringRelativeAngle(s.angle) < 0 ? 'Hold on — wait until you are beside it!' : 'Too late — the dispenser just passed!';
+    return;
+  }
+  s.caught = true;
+  s.active = false;
+  if (s.rare) {
+    s.brass++;
+    ringTitle.textContent = 'BRASS RING! A rare catch!';
+    AudioSys.sfx('coin');
+  } else {
+    s.regular++;
+    ringTitle.textContent = 'Got a regular ring! Keep riding.';
+    AudioSys.sfx('click');
+  }
+  ringScoreEl.textContent = '🥈 ' + s.regular + ' regular · 🟡 ' + s.brass + ' brass';
+  ringPlayerMount.classList.add('lean');
+  setTimeout(() => ringPlayerMount.classList.remove('lean'), 420);
+  ringStack.classList.add('empty');
+}
+ringGrabButton.addEventListener('click', tryGrabRing);
 document.getElementById('ringClose').addEventListener('click', e => { e.stopPropagation(); closeRingGame(); });
 
 // ---- Meyers Snort Hole bowling minigame ----
@@ -2234,7 +2738,7 @@ window.addEventListener('focus', () => setPaused(false));
 pauseOverlay.addEventListener('click', () => setPaused(false));
 document.getElementById('resumeSprite').addEventListener('click', e => { e.stopPropagation(); setPaused(false); });
 function frame(now) {
-  const dt = Math.min((now - last) / 1000, 0.05);
+  const dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
   last = now;
   bgT += dt; frameDt = dt;
 
