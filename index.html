@@ -2495,6 +2495,7 @@ function renderRingMount() {
 function ringTick(t) {
   const s = ringState;
   if (!s || !s.live) return;
+  if (paused) { ringLast = t; requestAnimationFrame(ringTick); return; }
   const dt = Math.min(0.05, ringLast ? (t - ringLast) / 1000 : 0.016);
   ringLast = t;
   const previousAngle = s.angle;
@@ -2657,6 +2658,7 @@ function endBowlThrow(s) {
 function bowlTick(t) {
   const s = bowlState;
   if (!s || !s.live) return;
+  if (paused) { s.last = t; requestAnimationFrame(bowlTick); return; }
   const dt = Math.min(0.05, s.last ? (t - s.last) / 1000 : 0.016);
   s.last = t;
   if (s.phase === 'power') {
@@ -2729,7 +2731,11 @@ function setPaused(p) {
   if (p === paused) return;
   paused = p;
   pauseOverlay.classList.toggle('show', p);
-  if (p) AudioSys.suspend();
+  if (p) {
+    for (const key of Object.keys(keys)) keys[key] = false;
+    player.tapX = null; player.vx = 0; player.moving = false;
+    AudioSys.suspend();
+  }
   else { AudioSys.resume(); last = performance.now(); }
 }
 document.addEventListener('visibilitychange', () => setPaused(document.hidden));
